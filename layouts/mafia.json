@@ -88,7 +88,6 @@
         {
           "id": "work",
           "type": "column",
-          "resizable": false,
           "padding": [
             0,
             8
@@ -192,6 +191,31 @@
                   "background": "#0d0907e6"
                 }
               ]
+            },
+            {
+              "id": "map",
+              "type": "block",
+              "size": {
+                "px": 320
+              },
+              "min": 180,
+              "max": 700,
+              "border": {
+                "width": 1,
+                "color": "#4a3624"
+              },
+              "divider": {
+                "width": 1,
+                "color": "border",
+                "hover": "accent",
+                "active": "accent"
+              },
+              "content": {
+                "mod": "mafia",
+                "props": {
+                  "role": "map"
+                }
+              }
             }
           ]
         }

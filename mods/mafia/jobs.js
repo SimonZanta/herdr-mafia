@@ -24,6 +24,7 @@ export default class Jobs {
     const panel = findNode(root, "panel");
     const body = findNode(root, "panel-body");
     const open = panel && !panel.hidden ? body?.active : null;
+    const strip = findNode(root, "map");
     const enabled = shared("workspace.panels") ?? ["files", "changes"];
     const stop = (_e, cx) => cx.stop_propagation();
 
@@ -72,6 +73,12 @@ export default class Jobs {
       .child(div().flex_1())
       .child(h_flex().h(38).flex_none().items_center().gap(4).pr(4)
         .when(enabled.includes("files"), el => el.child(panelButton("files", "Soubory", "mods/files/file.svg")))
-        .when(enabled.includes("changes"), el => el.child(panelButton("changes", "Změny", "mods/changes/changes.svg"))));
+        .when(enabled.includes("changes"), el => el.child(panelButton("changes", "Změny", "mods/changes/changes.svg")))
+        .child(h_flex().id("job-map").h(26).px(8).gap(6).flex_none().items_center()
+          .font_family(TYPEWRITER).text_size(12).text_color(strip && !strip.hidden ? t.accent : t.muted)
+          .when(strip && !strip.hidden, el => el.bg(t.selected + "cc"))
+          .hover(st => st.bg(t.hover + "aa")).on_mouse_down("left", stop)
+          .on_click((_e, cx) => { cx.stop_propagation(); run(strip && !strip.hidden ? "layout.hide" : "layout.show", { id: "map" }); })
+          .child(svg("mods/workspace-chrome/pin.svg").size(14)).child("Mapa")));
   }
 }
