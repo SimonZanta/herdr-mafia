@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect width="320" height="200" fill="#100b08"/>
+  <path d="M14 13.5c.2-3.5 1.5-6 3.4-6 1 0 1.4 1 1.9 1s.9-1 1.9-1c1.9 0 3.2 2.5 3.4 6z" fill="#d4a94e"/>
+  <path d="M9 16c2.3-1.1 5.5-1.5 10.4-1.5s8.1.4 10.4 1.5c-2.1 1.8-5.8 2.6-10.4 2.6S11.1 17.8 9 16z" fill="#d4a94e"/>
+  <text x="36" y="17" font-family="serif" font-size="13" fill="#e9ddc2">THE FAMILY BUSINESS</text>
+  <text x="306" y="16" font-family="serif" font-style="italic" font-size="7" fill="#bcaa88" text-anchor="end">December 8, 1930</text>
+  <rect y="26" width="320" height="1" fill="#d4a94e"/>
+  <rect y="29" width="320" height="0.6" fill="#d4a94e" opacity=".5"/>
+  <rect x="0" y="31" width="78" height="160" fill="#100b08"/>
+  <text x="10" y="42" font-family="serif" font-size="6" fill="#d4a94e">TERRITORIES</text>
+  <rect x="0" y="47" width="78" height="14" fill="#3b2a1c"/><rect x="0" y="47" width="2" height="14" fill="#d4a94e"/>
+  <rect x="10" y="52" width="40" height="3" fill="#e9ddc2"/>
+  <rect x="10" y="66" width="34" height="3" fill="#83704f"/>
+  <rect x="10" y="76" width="44" height="3" fill="#83704f"/><circle cx="70" cy="77.5" r="2" fill="#c8382c"/>
+  <rect y="110" width="78" height="1" fill="#4a3624"/>
+  <text x="10" y="122" font-family="serif" font-size="6" fill="#d4a94e">THE CREW</text>
+  <circle cx="14" cy="134" r="5" fill="#1d1610" stroke="#d4a94e" stroke-width=".8"/><rect x="24" y="132" width="30" height="3" fill="#e9ddc2"/>
+  <circle cx="14" cy="150" r="5" fill="#1d1610" stroke="#4a3624" stroke-width=".8"/><rect x="24" y="148" width="26" height="3" fill="#bcaa88"/>
+  <rect x="78" y="31" width="1" height="160" fill="#4a3624"/>
+  <rect x="88" y="36" width="54" height="13" fill="#17110c"/><rect x="88" y="35" width="54" height="1.5" fill="#d4a94e"/>
+  <rect x="94" y="41" width="40" height="3" fill="#e9ddc2"/>
+  <rect x="148" y="41" width="30" height="3" fill="#83704f"/>
+  <rect x="88" y="49" width="224" height="139" fill="#17110c" stroke="#4a3624" stroke-width=".8"/>
+  <rect x="88.4" y="49.4" width="111" height="10" fill="#1d1610"/><rect x="88.4" y="59" width="111" height=".8" fill="#d4a94e"/>
+  <rect x="200.6" y="49.4" width="111" height="10" fill="#1d1610"/>
+  <rect x="200" y="49" width=".8" height="139" fill="#4a3624"/>
+  <rect x="94" y="66" width="60" height="2.5" fill="#d4a94e"/><rect x="94" y="73" width="80" height="2.5" fill="#e9ddc2" opacity=".7"/>
+  <rect x="94" y="80" width="50" height="2.5" fill="#86a05e"/><rect x="206" y="66" width="70" height="2.5" fill="#e9ddc2" opacity=".7"/>
+  <rect x="206" y="73" width="40" height="2.5" fill="#c8382c"/>
+  <rect y="191" width="320" height="9" fill="#100b08"/><rect y="191" width="320" height=".6" fill="#4a3624"/>
+  <rect x="6" y="193" width="26" height="5" fill="#d4a94e"/>
+  <rect x="38" y="194.5" width="90" height="2" fill="#bcaa88" opacity=".6"/>
+</svg>

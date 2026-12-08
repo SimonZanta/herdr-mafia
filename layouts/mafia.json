@@ -1,0 +1,215 @@
+{
+  "id": "root",
+  "type": "column",
+  "title": "Rodina",
+  "preview": "layouts/mafia.svg",
+  "theme": "mafia",
+  "font": "IBM Plex Mono",
+  "font_size": 14,
+  "ui_font": "C059",
+  "titlebar": "none",
+  "traffic_lights": [
+    14,
+    20
+  ],
+  "background": {
+    "image": "mods/mafia/img/bar.jpg",
+    "fit": "cover"
+  },
+  "terminal_padding": [
+    6,
+    14
+  ],
+  "children": [
+    {
+      "id": "masthead",
+      "type": "block",
+      "size": {
+        "px": 66
+      },
+      "window_drag": true,
+      "content": {
+        "mod": "mafia",
+        "props": {
+          "role": "masthead"
+        }
+      }
+    },
+    {
+      "id": "body",
+      "type": "row",
+      "resizable": false,
+      "children": [
+        {
+          "id": "sidebar",
+          "type": "column",
+          "size": {
+            "px": 264
+          },
+          "min": 44,
+          "max": 480,
+          "divider": {
+            "width": 1,
+            "color": "border",
+            "hover": "accent",
+            "active": "accent"
+          },
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "size": {
+                "weight": 1
+              },
+              "min": 90,
+              "content": {
+                "mod": "mafia",
+                "props": {
+                  "role": "territories"
+                }
+              }
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "size": {
+                "weight": 1
+              },
+              "min": 90,
+              "content": {
+                "mod": "mafia",
+                "props": {
+                  "role": "crew"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "work",
+          "type": "column",
+          "resizable": false,
+          "padding": [
+            0,
+            8
+          ],
+          "children": [
+            {
+              "id": "tabs",
+              "type": "block",
+              "size": {
+                "px": 40
+              },
+              "window_drag": true,
+              "content": {
+                "mod": "mafia",
+                "props": {
+                  "role": "jobs"
+                }
+              }
+            },
+            {
+              "id": "sheet",
+              "type": "row",
+              "border": {
+                "width": 1,
+                "color": "#4a3624"
+              },
+              "divider": {
+                "width": 1,
+                "color": "border"
+              },
+              "children": [
+                {
+                  "id": "main",
+                  "type": "block",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "gap": 3,
+                      "background": "#0d0907c8",
+                      "border": {
+                        "width": 1,
+                        "color": "#3a2a1c"
+                      },
+                      "focus": {
+                        "width": 1,
+                        "color": "accent"
+                      },
+                      "focus_lone": false,
+                      "veil": 0.25,
+                      "lone": true,
+                      "header": {
+                        "content": {
+                          "mod": "mafia",
+                          "props": {
+                            "role": "dossier"
+                          }
+                        },
+                        "height": 30
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "panel",
+                  "type": "column",
+                  "hidden": true,
+                  "size": {
+                    "px": 368
+                  },
+                  "min": 280,
+                  "max": 900,
+                  "children": [
+                    {
+                      "id": "panel-body",
+                      "type": "stack",
+                      "active": "files",
+                      "children": [
+                        {
+                          "id": "files",
+                          "type": "block",
+                          "content": {
+                            "mod": "files",
+                            "props": {
+                              "bare": true
+                            }
+                          }
+                        },
+                        {
+                          "id": "changes",
+                          "type": "block",
+                          "content": {
+                            "mod": "changes",
+                            "props": {
+                              "bare": true
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "background": "#0d0907e6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ticker",
+      "type": "block",
+      "size": {
+        "px": 28
+      },
+      "content": {
+        "mod": "mafia",
+        "props": {
+          "role": "ticker"
+        }
+      }
+    }
+  ],
+  "terminal_opacity": 0
+}
