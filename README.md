@@ -28,7 +28,7 @@
   </tr>
   <tr>
     <td><img src="mods/mafia/img/portraits/frank.png" width="48" alt=""></td>
-    <td><b>Territories and chapters</b><br>Spaces are territories, tabs are chapters, and each pane header says who's on the job.</td>
+    <td><b>Territories and chapters</b><br>Spaces are territories, each tab carries the portrait and name of the man working in it, and each pane header says who's on the job.</td>
   </tr>
 </table>
 

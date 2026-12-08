@@ -1,7 +1,7 @@
 import { div, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { spaces, panes, run, theme, openOverlay, layout, shared } from "herdr";
-import { TYPEWRITER, SHADE_DEEP, iconButton, programIcon, statusMark } from "./kit.js";
+import { TYPEWRITER, SHADE_DEEP, iconButton, programIcon, statusMark, crewFor, portrait } from "./kit.js";
 
 function findNode(node, id) {
   if (!node || typeof node !== "object") return null;
@@ -30,6 +30,7 @@ export default class Jobs {
     const chapter = (c) => {
       const lead = allPanes.find(p => p.tab === c.id && p.program?.agent) ?? allPanes.find(p => p.tab === c.id);
       const name = c.named ? c.name : lead?.program?.name ?? "Terminal";
+      const man = lead?.status && lead.terminal ? crewFor(lead.terminal) : null;
       const ink = c.active ? t.foreground : t.muted;
       return h_flex().id(`job-${c.id}`).h(38).self_end().flex_none().px(12).gap(8).items_center()
         .border_b_2().border_color(c.active ? t.accent : "#00000000")
@@ -41,9 +42,10 @@ export default class Jobs {
           cx.stop_propagation();
           openOverlay({ mod: "menu", kind: "popup", width: 200, props: { tab: "tab", target: { id: c.id, space: space.id } } });
         })
-        .child(programIcon(lead?.program, 14, ink) ?? div())
+        .child(man ? portrait(t, man, 26, c.active) : programIcon(lead?.program, 14, ink) ?? div())
         .child(v_flex()
-          .child(div().font_family(TYPEWRITER).text_size(10.5).text_color(c.active ? t.accent : t.dim).child(`KAPITOLA ${c.index}`))
+          .child(div().font_family(TYPEWRITER).text_size(10.5).text_color(c.active ? t.accent : t.dim)
+            .child(man ? man.name.toUpperCase() : `KAPITOLA ${c.index}`))
           .child(div().max_w(180).truncate().text_size(13).text_color(ink).when(c.active, el => el.font_bold()).child(name)))
         .child(statusMark(t, c.status, false) ?? div())
         .when(c.active, el => el.child(div().id(`job-close-${c.id}`).flex_none().text_color(t.dim).hover(st => st.text_color(t.blocked))
