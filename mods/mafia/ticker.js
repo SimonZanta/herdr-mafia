@@ -56,7 +56,7 @@ export default class Ticker {
     const [key, quote] = LINES[this.line];
     const speaker = blocked ? crewFor(blocked.address) : done ? crewFor(done.address) : [DON, ...CREW].find(c => c.key === key);
     const news = blocked ? `${who(blocked)}: „Done Salieri, potřebuju s váma mluvit.“`
-      : done ? `${who(done)}: „Je hotovo, šéfe.“`
+      : done ? `${who(done)}: „Je to vyřízený, done Salieri.“`
       : `${speaker.name}: „${quote}“`;
     const first = blocked ?? done;
 

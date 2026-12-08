@@ -9,7 +9,7 @@ export const TYPEWRITER = "Nimbus Mono PS";
 export const SHADE = "#0a0705b0";
 export const SHADE_DEEP = "#060403d8";
 
-export const WORDS = { working: "Na akci", blocked: "Chce mluvit", done: "Hotovo, šéfe", idle: "Má volno" };
+export const WORDS = { working: "Na akci", blocked: "Chce mluvit", done: "Vyřízeno", idle: "Má volno" };
 
 export const URGENCY = { blocked: 0, done: 1, working: 2, idle: 3 };
 
