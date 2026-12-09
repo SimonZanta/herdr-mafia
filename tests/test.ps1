@@ -1,25 +1,32 @@
 # Installs twice into a throwaway Herdr folder, then checks the settings and that every file arrived.
 $ErrorActionPreference = "Stop"
-$root = Split-Path $PSScriptRoot
-$dest = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid())
-New-Item -ItemType Directory $dest | Out-Null
-'{"theme": "dark", "sounds": {"enabled": true}}' | Set-Content "$dest\settings.json"
+$repo = Split-Path $PSScriptRoot
+$herdrHome = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid())
+New-Item -ItemType Directory $herdrHome | Out-Null
 
-$env:HERDR_APP_HOME = $dest
-& "$root\install.ps1" | Out-Null
-& "$root\install.ps1" | Out-Null
+# Settings the user already has: the installer must keep them.
+'{"theme": "dark", "sounds": {"enabled": true}}' | Set-Content "$herdrHome\settings.json"
 
-$s = Get-Content "$dest\settings.json" -Raw | ConvertFrom-Json
-if ($s.theme -ne "dark") { throw "theme lost: $($s | ConvertTo-Json)" }
-if ($s.sounds.enabled -ne $true) { throw "sounds.enabled lost: $($s | ConvertTo-Json)" }
-if ($s.sounds.done -ne "mods/mafia/sounds/ticho.mp3") { throw "sounds.done: $($s | ConvertTo-Json)" }
-if ($s.sounds.blocked -ne "mods/mafia/sounds/ticho.mp3") { throw "sounds.blocked: $($s | ConvertTo-Json)" }
+# Install twice: a second run must not break anything.
+$env:HERDR_APP_HOME = $herdrHome
+& "$repo\install.ps1" | Out-Null
+& "$repo\install.ps1" | Out-Null
 
-$want = Get-ChildItem "$root\mods\mafia" -Recurse -File | ForEach-Object { $_.FullName.Substring("$root\mods\mafia".Length) }
-$got = Get-ChildItem "$dest\mods\mafia" -Recurse -File | ForEach-Object { $_.FullName.Substring("$dest\mods\mafia".Length) }
-$diff = Compare-Object $want $got
-if ($diff) { throw "mods\mafia differs: $($diff | Out-String)" }
-Get-Content "$dest\layouts\mafia.json" -Raw | ConvertFrom-Json | Out-Null
-Get-Content "$dest\themes\mafia.json" -Raw | ConvertFrom-Json | Out-Null
+# The user's settings survive, and Herdr's own alert sound is replaced by silence so only the crewmen speak.
+$settings = Get-Content "$herdrHome\settings.json" -Raw | ConvertFrom-Json
+if ($settings.theme -ne "dark") { throw "theme lost: $($settings | ConvertTo-Json)" }
+if ($settings.sounds.enabled -ne $true) { throw "sounds.enabled lost: $($settings | ConvertTo-Json)" }
+if ($settings.sounds.done -ne "mods/mafia/sounds/ticho.mp3") { throw "sounds.done not silenced: $($settings | ConvertTo-Json)" }
+if ($settings.sounds.blocked -ne "mods/mafia/sounds/ticho.mp3") { throw "sounds.blocked not silenced: $($settings | ConvertTo-Json)" }
+
+# The installed mod has exactly the repo's files.
+$repoFiles = Get-ChildItem "$repo\mods\mafia" -Recurse -File | ForEach-Object { $_.FullName.Substring("$repo\mods\mafia".Length) }
+$installedFiles = Get-ChildItem "$herdrHome\mods\mafia" -Recurse -File | ForEach-Object { $_.FullName.Substring("$herdrHome\mods\mafia".Length) }
+$difference = Compare-Object $repoFiles $installedFiles
+if ($difference) { throw "installed mod differs from the repo: $($difference | Out-String)" }
+
+# The layout and theme are valid JSON (ConvertFrom-Json throws if not).
+Get-Content "$herdrHome\layouts\mafia.json" -Raw | ConvertFrom-Json | Out-Null
+Get-Content "$herdrHome\themes\mafia.json" -Raw | ConvertFrom-Json | Out-Null
 
 Write-Host "ok"
