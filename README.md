@@ -8,6 +8,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/SimonZanta/herdr-mafia/actions/workflows/test.yml"><img src="https://github.com/SimonZanta/herdr-mafia/actions/workflows/test.yml/badge.svg" alt="Testy"></a>
+</p>
+
+<p align="center">
   <img src="docs/images/screenshot.png" alt="Mafia vzhled v Herdru" width="100%">
 </p>
 
