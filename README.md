@@ -66,6 +66,6 @@ Skript zkopíruje vzhled do složky Herdru (`~/.config/herdr-app`, nebo `HERDR_A
 
 Vzhled si nese vlastní písma, takže vypadá všude stejně: Linux Libertine, C059, Nimbus Mono PS a IBM Plex Mono. Jejich licence jsou v [mods/mafia/fonts](mods/mafia/fonts).
 
-## Grafika
+## Grafika a hlasy
 
-Logo, portréty, pozadí a mapa jsou ze hry *Mafia: The City of Lost Heaven* (2002) a patří 2K. Je to fanouškovský vzhled pro vlastní potřebu, ne oficiální.
+Logo, portréty, pozadí, mapa a hlášky z českého dabingu jsou ze hry *Mafia: The City of Lost Heaven* (2002) a patří 2K. Mafia je ochranná známka 2K. Je to nevýdělečný fanouškovský vzhled pro vlastní potřebu, ne oficiální, a s 2K nemá nic společného. Licence MIT se na ně nevztahuje. Pokud jsi držitel práv a vadí ti to, napiš mi a odstraním je.
