@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="mods/mafia/img/logo.png" alt="Mafia" width="300">
+  <img src="preview.png" alt="Mafia: vzhled pro Herdr" width="100%">
 </p>
 
 <p align="center">
