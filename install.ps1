@@ -31,4 +31,4 @@ if (Get-Command herdr-app -ErrorAction SilentlyContinue) {
 }
 
 Write-Host "Installed to $dest"
-Write-Host "In Herdr pick `"Rodina`" in Settings > Look, or press Ctrl+Shift+L."
+Write-Host "In Herdr pick `"Mafia`" in Settings > Look, or press Ctrl+Shift+L."

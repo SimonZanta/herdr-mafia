@@ -64,7 +64,7 @@ Potřebuješ [Herdr](https://herdr.dev) a mít ho aspoň jednou spuštěný. St�
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Skript zkopíruje vzhled do složky Herdru (`~/.config/herdr-app`, nebo `HERDR_APP_HOME`, pokud ho máš nastavený) a přepne na něj. Ručně ho vybereš jako **Rodina** v Herdru v Settings > Look, nebo přes Ctrl+Shift+L. Pro aktualizaci spusť skript znovu.
+Skript zkopíruje vzhled do složky Herdru (`~/.config/herdr-app`, nebo `HERDR_APP_HOME`, pokud ho máš nastavený) a přepne na něj. Ručně ho vybereš jako **Mafia** v Herdru v Settings > Look, nebo přes Ctrl+Shift+L. Pro aktualizaci spusť skript znovu.
 
 ## Jazyk a hlasy
 

@@ -32,4 +32,4 @@ if command -v herdr-app >/dev/null 2>&1; then
 fi
 
 echo "Installed to $dest"
-echo "In Herdr pick \"Rodina\" in Settings > Look, or press Ctrl+Shift+L."
+echo "In Herdr pick \"Mafia\" in Settings > Look, or press Ctrl+Shift+L."

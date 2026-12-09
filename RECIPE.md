@@ -1,8 +1,8 @@
-# Rodina
+# Mafia
 
 Herdr jako Salieriho bar v Lost Heaven roku 1930, ze hry *Mafia: The City of Lost Heaven* (2002). Rozhraní je česky nebo anglicky, podle volby vzhledu. Prostory jsou území, karty kapitoly a každý agent dostane jednoho z chlapců z rodiny: jeho portrét, jméno a hlas z českého dabingu. Nahoře je novinová hlavička s donem Salierim, dole mapa Lost Heaven, po jejíchž silnicích agenti pomalu jezdí, a úplně dole řádek s hláškami ze hry a hodinami.
 
-![Rodina](preview.png)
+![Mafia](preview.png)
 
 ## Co vidíš
 

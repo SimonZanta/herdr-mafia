@@ -64,7 +64,7 @@ You need [Herdr](https://herdr.dev), started at least once. Download this repo, 
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The script copies the look into Herdr's folder (`~/.config/herdr-app`, or `HERDR_APP_HOME` if you have it set) and switches to it. To pick it by hand, choose **Rodina** in Herdr under Settings > Look, or press Ctrl+Shift+L. To update, run the script again.
+The script copies the look into Herdr's folder (`~/.config/herdr-app`, or `HERDR_APP_HOME` if you have it set) and switches to it. To pick it by hand, choose **Mafia** in Herdr under Settings > Look, or press Ctrl+Shift+L. To update, run the script again.
 
 ## Language and voices
 
