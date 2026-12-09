@@ -1,80 +1,81 @@
 # Mafia
 
-Herdr jako Salieriho bar v Lost Heaven roku 1930, ze hry *Mafia: The City of Lost Heaven* (2002). Rozhraní je česky nebo anglicky, podle volby vzhledu. Prostory jsou území, karty kapitoly a každý agent dostane jednoho z chlapců z rodiny: jeho portrét, jméno a hlas z českého dabingu. Nahoře je novinová hlavička s donem Salierim, dole mapa Lost Heaven, po jejíchž silnicích agenti pomalu jezdí, a úplně dole řádek s hláškami ze hry a hodinami.
+Herdr as Salieri's Bar in Lost Heaven, 1930, from *Mafia: The City of Lost Heaven* (2002). The interface is in English or Czech, picked in the look's options. Spaces are territories, tabs are chapters, and every agent gets one of the boys from the Family: his portrait, his name and his voice from the Czech dub. A newspaper masthead with Don Salieri runs across the top, a map of Lost Heaven sits at the bottom with the agents slowly driving its roads, and a last line carries quotes from the game and a clock.
 
 ![Mafia](preview.png)
 
-## Co vidíš
+## What you see
 
-Shora dolů:
+Top to bottom (English text shown; Czech in brackets where it matters):
 
-- **Hlavička** (66 px, tahá se za ni okno), pozadí `#060403d8` a pod ní 1px linka `border`:
-  - vlevo logo Mafia (`img/logo.png`, 150×44);
-  - vedle „Salieriho bar“ (Linux Libertine Display O, 20 px) a pod tím „Lost Heaven, 9. prosince 1930“ (Nimbus Mono PS, 12 px, `dim`): dnešní den a měsíc česky, rok vždy 1930;
-  - vpravo „Don Salieri“ (14 px) nad větou, kdo s ním chce mluvit, a donův portrét 40 px;
-  - čtyři tlačítka po 26 px: boční panel, „Zeptej se Franka“ (paleta), „Nové území“, „Vincenzova zbrojnice“ (nastavení);
-  - na systémech s vlastními tlačítky okna ještě minimalizovat, maximalizovat a zavřít.
-- **Tělo**, řádek:
-  - **Boční panel** (264 px, 44–480, dělič 1 px s barvou `accent` při najetí), sloupec se dvěma stejně vysokými bloky (min. 90 px):
-    - **ÚZEMÍ:** prostory po řádcích 44 px. Vlevo 3px zlatý pruh u zobrazeného. Jméno 14 px, pod ním psacím strojem „stroj · větev · 3 kapitoly“. Vpravo stavová tečka.
-    - **RODINA** s počtem agentů: agenti po řádcích 56 px. Portrét 40 px, jméno tučně a role psacím strojem („bývalý taxikář“), „program: název úlohy“ a stav slovy. Prázdný seznam: „Bar je prázdný. Ralph čeká v garáži na práci.“
-  - **Práce**, sloupec (odsazení 8 px):
-    - **Kapitoly** (40 px, tahá se za ně okno): karty zobrazeného prostoru. Karta s agentem má jeho portrét 26 px a jméno verzálkami (TOMMY), jinak ikonu programu a „KAPITOLA n“. Pod tím název karty 13 px, max. 180 px. Aktivní karta má podklad `selected` a 2px zlatou spodní linku. Vpravo `+` (Ralphova garáž), „Soubory“, „Změny“ a „Mapa“.
-    - **Arch** (rámeček 1px `#4a3624`): aktivní karta s panely. Panely mají podklad `#0d0907c8`, mezeru 3 px, rámeček `#3a2a1c`, zaostřený `accent`, závoj 0.25. Hlavička panelu (30 px) je „spis“: portrét 22 px, jméno verzálkami (nebo GARÁŽ u shellu, SPIS jinak), program, složka a větev, stav. Při najetí tlačítka rozdělit doprava/dolů, zvětšit a zavřít. Vpravo skrytý panel 368 px (280–900) se Soubory a Změnami, podklad `#0d0907e6`.
-    - **Mapa** (320 px, 180–700, dělič nad ní, rámeček `#4a3624`): nadpis „LOST HEAVEN“ s „n ve městě“. Vlevo mapa v sépii (`img/mapa.jpg`, poměr 200:86) přes celou výšku, vpravo seznam agentů: portrét 30 px, jméno, „prostor · kapitola n“ a stav verzálkami v barvě stavu. Prázdná: „Ve městě nikdo není.“
-- **Ticker** (28 px), psací stroj 12.5 px: portrét 20 px, hláška, počty „2 na akci · 1 hotovo · 4 v rodině“ a hodiny HH:MM zlatě.
+- **Masthead** (66 px, drags the window), background `#060403d8` with a 1px `border` line under it:
+  - left, the Mafia logo (`img/logo.png`, 150×44);
+  - next to it "Salieri's Bar" (Linux Libertine Display O, 20 px) and under it "Lost Heaven, December 9, 1930" (Nimbus Mono PS, 12 px, `dim`): today's day and month, the year always 1930;
+  - right, "Don Salieri" (14 px) over a line saying who wants a word with him, and the Don's 40 px portrait;
+  - four 26 px buttons: sidebar, "Ask Frank" (palette), "New territory", "Vincenzo's armory" (settings);
+  - on systems with their own window buttons, also minimize, maximize and close.
+- **Body**, a row:
+  - **Sidebar** (264 px, 44–480, 1 px divider turning `accent` on hover), a column of two equal blocks (min. 90 px):
+    - **TERRITORIES** (ÚZEMÍ): spaces in 44 px rows. A 3px gold bar on the left of the shown one. Name 14 px, under it in typewriter "machine · branch · 3 chapters". Status dot on the right.
+    - **THE FAMILY** (RODINA) with the agent count: agents in 56 px rows. 40 px portrait, name in bold and role in typewriter ("ex-cabbie"), "program: task title" and the status in words. Empty list: "The bar is empty. Ralph is waiting in the garage for work."
+  - **Work**, a column (8 px padding):
+    - **Chapters** (40 px, drags the window): the shown space's tabs. A tab with an agent has his 26 px portrait and his name in caps (TOMMY), otherwise the program icon and "CHAPTER n". Under it the tab name, 13 px, max. 180 px. The active tab has a `selected` background and a 2px gold underline. On the right `+` (Ralph's garage), "Files", "Changes" and "Map".
+    - **Sheet** (1px `#4a3624` frame): the active tab with its panes. Panes have a `#0d0907c8` background, 3 px gap, `#3a2a1c` border, `accent` when focused, veil 0.25. The pane header (30 px) is a "dossier": 22 px portrait, name in caps (or GARAGE for a shell, DOSSIER otherwise), program, folder and branch, status. On hover: split right/down, zoom and close. On the right a hidden 368 px panel (280–900) with Files and Changes, background `#0d0907e6`.
+    - **Map** (320 px, 180–700, divider above it, `#4a3624` frame): heading "LOST HEAVEN" with "n in town". On the left the sepia map (`img/mapa.jpg`, ratio 200:86) at full height, on the right the agents: 30 px portrait, name, "space · chapter n" and the status in caps in its color. Empty: "Nobody's in town."
+- **Ticker** (28 px), typewriter 12.5 px: 20 px portrait, a quote, the counts "2 on a job · 1 done · 4 in the family" and the clock HH:MM in gold.
 
-Pozadí celého okna je fotka baru (`img/bar.jpg`, cover). Všechny pruhy jsou průsvitné (`#0a0705b0`, hlubší `#060403d8`), takže bar prosvítá. Terminály mají průhlednost 0, IBM Plex Mono 14 px, odsazení 6×14. Písmo rozhraní je C059, nadpisy Linux Libertine Display O, popisky Nimbus Mono PS. Nadpis sekce je 34 px, psací stroj 13 px tučně zlatě pod tenkou linkou, jako menu ve hře.
+The whole window's background is the photo of the bar (`img/bar.jpg`, cover). Every bar is translucent (`#0a0705b0`, deeper `#060403d8`) so the bar shows through. Terminals have opacity 0, IBM Plex Mono 14 px, padding 6×14. The UI font is C059, headings Linux Libertine Display O, labels Nimbus Mono PS. A section heading is 34 px, typewriter 13 px bold gold under a thin rule, like the game's menus.
 
-Téma `mafia`: plátno `#0b0806`, povrch `#1d1610`, okraj `#4a3624`, text `#e9ddc2`, `muted` `#bcaa88`, `dim` `#83704f`, zlatá `accent` a `working` `#d4a94e`, `blocked` `#c8382c`, `done` `#86a05e`, výběr `#3b2a1c`.
+Theme `mafia`: canvas `#0b0806`, surface `#1d1610`, border `#4a3624`, text `#e9ddc2`, `muted` `#bcaa88`, `dim` `#83704f`, gold `accent` and `working` `#d4a94e`, `blocked` `#c8382c`, `done` `#86a05e`, selection `#3b2a1c`.
 
-## Jak se chová
+## How it behaves
 
-- **Chlapci:** rodina je Tommy, Paulie, Sam, Ralph, Vincenzo, Frank a Luigi; šéf je Don Salieri. Nový agent dostane prvního volného a drží si ho, dokud běží. Osmý a další agent je „Společník“ s iniciálou místo portrétu.
-- **Stavy:**
-  - `working`: „Na akci“, točící se kolečko 12 px zlatě;
-  - `blocked`: „Chce mluvit“, pulzující (1.2 s) červené razítko „CHCE MLUVIT“ v hlavičce panelu, jinde pulzující červená tečka. Hlavička píše „Paulie s vámi chce mluvit, done.“ červeně a pulzuje, donův portrét dostane zlatý rámeček;
-  - `done`: „Vyřízeno“, zelená tečka;
-  - `idle`: „Má volno“, bez značky.
-- **Pořadí v RODINĚ:** připnutí, pak kdo chce mluvit, kdo má hotovo, kdo pracuje, kdo má volno, a nejnovější první. Stejné pořadí dostane Herdr (`setAgentOrder`).
-- **Volby vzhledu** (Settings > Look): **Jazyk / Language** `language` (`cs` výchozí, `en`) přepne všechny texty včetně hlášek v tickeru, bez restartu; **Hlasy / Voices** `voices` (výchozí zapnuto) vypne hlasy. Mod je čte přes `layoutOptions()`.
-- **Hlasy:** když agent přejde do `blocked` nebo `done` a hlasy jsou zapnuté, ozve se náhodná z pěti hlášek jeho chlapíka, v obou jazycích česky. Herdrův vlastní zvuk je přesměrovaný na ticho, aby nehrály dva.
-- **Mapa:** každý agent je auto, portrét 24 px v rámečku barvy stavu (idle oranžově `#d9822b`). Objeví se na náhodném místě silnice. Každé 3 s ujede jedno políčko, plynule (lineární přechod 3 s): v 85 % rovně, jinak náhodnou odbočkou, otočí se jen ve slepé ulici. Kdo má volno, stojí a má oranžový odznak „?“. Kdo chce mluvit, jede, pulzuje a má červený „!“. Klik na auto nebo na řádek zaostří agenta, tooltip „Tommy: Na akci“.
-- **Ticker:** když někdo chce mluvit, „Paulie: „Done Salieri, potřebuju s váma mluvit.““ červeně a pulzuje; jinak když má někdo hotovo, „Tommy: „Je to vyřízený, done Salieri.““; klik zaostří toho agenta. Jinak hláška ze hry od toho, kdo ji řekl, a každé dvě minuty další z osmnácti.
-- **Kliky:** území vybere prostor, pravým menu prostoru. Kapitola vybere kartu, dvojklik přejmenuje, pravým menu, křížek u aktivní zavře. Soubory/Změny otevřou panel vpravo, druhý klik ho zavře. Mapa ukáže nebo schová spodní pás. Agent v RODINĚ zaostří agenta, hlavička panelu zaostří panel.
+- **The boys:** the Family is Tommy, Paulie, Sam, Ralph, Vincenzo, Frank and Luigi; the boss is Don Salieri. A new agent gets the first free one and keeps him while it runs. The eighth agent and on is an "Associate" with an initial instead of a portrait.
+- **Statuses:**
+  - `working`: "On a job", a 12 px gold spinner;
+  - `blocked`: "Wants a word", a pulsing (1.2 s) red stamp "WANTS A WORD" in the pane header, a pulsing red dot elsewhere. The masthead says "Paulie wants a word with you, Don." in pulsing red, and the Don's portrait gets a gold frame;
+  - `done`: "Taken care of", a green dot;
+  - `idle`: "Off duty", no mark.
+- **Order in THE FAMILY:** pinned, then who wants a word, who's done, who's working, who's off duty, newest first. Herdr gets the same order (`setAgentOrder`).
+- **Look options** (Settings > Look): **Jazyk / Language** `language` (`cs` default, `en`) switches every text, ticker quotes included, without a restart; **Hlasy / Voices** `voices` (on by default) turns the voices off. The mod reads them with `layoutOptions()`.
+- **Voices:** when an agent turns `blocked` or `done` and voices are on, one of his boy's five lines plays at random, in Czech in both languages. Herdr's own sound points at silence so two don't play.
+- **Map:** every agent is a car, a 24 px portrait in a frame of its status color (idle in orange `#d9822b`). It appears at a random spot on a road. Every 3 s it moves one cell, smoothly (3 s linear transition): straight on 85% of the time, otherwise a random turn, turning back only at a dead end. An agent off duty stands still with an orange "?" badge. One who wants a word drives, pulses and has a red "!". Clicking a car or a row focuses the agent; tooltip "Tommy: On a job".
+- **Ticker:** when someone wants a word, "Paulie: “Don Salieri, I need to talk to you.”" in pulsing red; otherwise when someone is done, "Tommy: “It's taken care of, Don Salieri.”"; a click focuses that agent. Otherwise a quote from the game by whoever said it, the next of eighteen every two minutes.
+- **Clicks:** a territory selects the space, right click opens the space menu. A chapter selects the tab, double click renames, right click opens the menu, the × on the active one closes it. Files/Changes open the panel on the right, a second click closes it. Map shows or hides the bottom strip. An agent in THE FAMILY focuses the agent, a pane header focuses the pane.
 
-## Z čeho je postavený
+## Built from
 
-- **Vzhled `layouts/mafia.json`**: sloupec `root` (`titlebar: none`, `theme: mafia`, pozadí `bar.jpg`, `preview: layouts/mafia.svg`):
+- **Layout `layouts/mafia.json`**: column `root` (`titlebar: none`, `theme: mafia`, background `bar.jpg`, `preview: layouts/mafia.svg`):
   - `masthead`;
-  - řádek `body` (nemění se velikost) se sloupcem `sidebar` (`spaces`, `agents`) a sloupcem `work` (`tabs`; řádek `sheet` s blokem `main`, `content.tab: active`, a skrytým sloupcem `panel` se stackem `panel-body` z vestavěných modů `files` a `changes` s `bare: true`; blok `map`);
+  - row `body` (not resizable) with column `sidebar` (`spaces`, `agents`) and column `work` (`tabs`; row `sheet` with block `main`, `content.tab: active`, and a hidden column `panel` with stack `panel-body` of the shipped mods `files` and `changes` with `bare: true`; block `map`);
   - `ticker`.
-- **Mod `mods/mafia`**, jeden mod v rolích přes `props.role`: `masthead`, `territories`, `crew`, `jobs`, `dossier` (hlavička panelu přes `pane.header`), `ticker`, `map`. `kit.js` drží rodinu, všechny texty v češtině i angličtině (`text()`), portrét, nadpis a stavovou značku.
-- **Herdr:** `layoutOptions`, `agents`, `spaces`, `panes`, `layout`, `theme`, `window`, `home`, `shared`/`setShared` (`mafia.crew`: adresa → chlapík; čte i `workspace.panels`), `setAgentOrder`, `playSound`, `openOverlay` (`menu`, `new-menu`), `run` s `agent.focus`, `pane.focus`, `pane.split`, `pane.zoom`, `pane.close`, `space.new`, `space.select`, `tab.select`, `tab.rename`, `tab.close`, `layout.show`, `layout.hide`, `layout.select`, `layout.toggle`, `app.palette`, `app.settings`, `window.minimize`, `window.maximize`, `window.close`. Ikony z vestavěných `workspace-chrome`, `pane`, `files`, `changes` a `tabs`.
-- **Silnice:** `roads.js` jsou políčka silnic na mřížce 200×86 (2 715 políček), vytažená z červených silnic na mapě. Ostrovy spojují mosty, takže je to jedna síť.
-- **Umění:** `img/bar.jpg` (1920×1080), `img/logo.png`, `img/mapa.jpg` (1000×430, sépie), `img/portraits/<klíč>.png` (160×160, osm postav), `sounds/<klíč>/1–5.mp3` (hlášky z českého dabingu, 1.8–8.2 s, se 300 ms ticha na začátku a 400 ms na konci) a `sounds/ticho.mp3` (0.2 s ticha). Písma v `fonts/`: Linux Libertine, C059, Nimbus Mono PS a IBM Plex Mono s licencemi.
-- **Instalace:** `install.sh` a `install.ps1` kopírují vzhled, téma a mod a v `settings.json` nastaví `sounds.done` a `sounds.blocked` na `mods/mafia/sounds/ticho.mp3`.
-- Nespouští žádné programy, nesahá na síť a nečte soubory mimo svou složku.
+- **Mod `mods/mafia`**, one mod in roles through `props.role`: `masthead`, `territories`, `crew`, `jobs`, `dossier` (pane header through `pane.header`), `ticker`, `map`. `kit.js` holds the Family, every text in Czech and English (`text()`), the portrait, the heading and the status mark.
+- **Herdr:** `layoutOptions`, `agents`, `spaces`, `panes`, `layout`, `theme`, `window`, `home`, `shared`/`setShared` (`mafia.crew`: address → boy; also reads `workspace.panels`), `setAgentOrder`, `playSound`, `openOverlay` (`menu`, `new-menu`), `run` with `agent.focus`, `pane.focus`, `pane.split`, `pane.zoom`, `pane.close`, `space.new`, `space.select`, `tab.select`, `tab.rename`, `tab.close`, `layout.show`, `layout.hide`, `layout.select`, `layout.toggle`, `app.palette`, `app.settings`, `window.minimize`, `window.maximize`, `window.close`. Icons from the shipped `workspace-chrome`, `pane`, `files`, `changes` and `tabs`.
+- **Roads:** `roads.js` is the road cells on a 200×86 grid (2,715 cells), taken from the red roads on the map. Bridges join the islands, so it's one network.
+- **Art:** `img/bar.jpg` (1920×1080), `img/logo.png`, `img/mapa.jpg` (1000×430, sepia), `img/portraits/<key>.png` (160×160, eight characters), `sounds/<key>/1–5.mp3` (lines from the Czech dub, 1.8–8.2 s, with 300 ms of silence before and 400 ms after) and `sounds/ticho.mp3` (0.2 s of silence). Fonts in `fonts/`: Linux Libertine, C059, Nimbus Mono PS and IBM Plex Mono, with their licences.
+- **Install:** `install.sh` and `install.ps1` copy the layout, theme and mod, and set `sounds.done` and `sounds.blocked` in `settings.json` to `mods/mafia/sounds/ticho.mp3`.
+- It runs no programs, doesn't touch the network and reads no files outside its folder.
 
-## Na co si dát pozor
+## Watch out
 
-- Hlášky ze hry nemají na začátku ani na konci ticho, takže se přehrávač usekne. Každá potřebuje krátký nájezd a doznění (10 ms a 40 ms) a ticho kolem.
-- Bez přesměrování Herdrova zvuku na ticho hraje při každé změně dvakrát.
-- Hlasy hraje až druhé vykreslení: první jen zapamatuje stavy, aby start nespustil sedm hlášek najednou.
-- Auto se při každém vykreslení nesmí přemístit, jinak přeskakuje. Pohyb dělá jen časovač každé 3 s a přechod `left`/`top` stejně dlouhý.
-- Velikost mapy se bere z `size.px` uzlu `map` (výška bez 35 px nadpisu), šířka z poměru 200:86. Při tažení děliče se mapa přepočítá.
-- Pravidla na češtinu: 1 kapitola, 2–4 kapitoly, 5 kapitol.
-- Agenti si dávají na začátek titulku glyf stavu; RODINA ho z názvu úlohy odstraňuje.
-- Program bez titulku nechá v titulku adresu terminálu („t16“); hlavička panelu to jménem nebere.
-- Bez fotky baru a portrétů se rozhraní nerozpadne: portrét ukáže iniciálu.
-- Rodina má sedm chlapů. Víc agentů najednou nemá vlastní tvář ani hlas.
+- The game's lines have no silence at the start or end, so the player clips them. Each needs a short fade in and out (10 ms and 40 ms) and silence around it.
+- Without pointing Herdr's sound at silence, every change plays twice.
+- Voices start on the second render: the first only remembers the statuses, so startup doesn't play seven lines at once.
+- A car must not move on every render or it jumps. Only the 3 s timer moves it, with a `left`/`top` transition of the same length.
+- The map's size comes from the `map` node's `size.px` (height minus the 35 px heading), its width from the 200:86 ratio. Dragging the divider recomputes it.
+- Czech plurals: 1 kapitola, 2–4 kapitoly, 5 kapitol.
+- Agents put a status glyph at the start of their title; THE FAMILY strips it from the task title.
+- A program without a title leaves the terminal's address ("t16") as its title; the pane header doesn't take that as a name.
+- Without the bar photo and portraits nothing breaks: a portrait shows an initial.
+- The Family has seven men. More agents at once don't get a face or a voice.
 
-## Hotovo, když
+## Done when
 
-- `herdr-app check` projde bez chyb a `layout.switch {"name": "mafia"}` ukáže hlavičku, ÚZEMÍ, RODINU, kapitoly, arch, mapu a ticker.
-- Hlavička ukazuje dnešní den s rokem 1930.
-- Nový agent dostane Tommyho, druhý Paulieho, a v kartě, hlavičce panelu i v RODINĚ je jejich portrét a jméno.
-- Agent, který chce mluvit, je v RODINĚ první, hlavička píše jeho jméno červeně, na mapě má červený „!“ a ozve se jeho hlas.
-- Agent, který má volno, na mapě stojí s oranžovým „?“; pracující se každé 3 s posune o políčko po silnici a nikdy nesjede do vody.
-- Tlačítko Mapa schová a ukáže spodní pás, Soubory a Změny otevírají a zavírají panel vpravo.
-- `sh tests/test.sh` vypíše `ok`.
+- `herdr-app check` passes and `layout.switch {"name": "mafia"}` shows the masthead, TERRITORIES, THE FAMILY, chapters, sheet, map and ticker.
+- The masthead shows today's date with the year 1930.
+- The first new agent gets Tommy, the second Paulie, and their portrait and name are on the tab, the pane header and in THE FAMILY.
+- An agent who wants a word is first in THE FAMILY, the masthead names him in red, he has a red "!" on the map and his voice plays.
+- An agent off duty stands still on the map with an orange "?"; a working one moves one road cell every 3 s and never drives into the water.
+- The Map button hides and shows the bottom strip; Files and Changes open and close the panel on the right.
+- With `language` set to `en`, every text is English; set to `cs`, Czech.
+- `sh tests/test.sh` prints `ok`.
