@@ -28,7 +28,7 @@
   </tr>
   <tr>
     <td><img src="mods/mafia/img/portraits/ralph.png" width="48" alt=""></td>
-    <td><b>Hlášky ze hry</b><br>Dolní lišta cituje postavy, každé dvě minuty novou. „T-t-tady máš t-t-tvoje k-k-kafe.“</td>
+    <td><b>Hlášky ze hry</b><br>Dolní lišta cituje postavy, každé dvě minuty novou. „T-t-tady máš t-t-tvoje k-k-kafe.“ A když tě agent potřebuje nebo má hotovo, ozve se jeho chlapík vlastním hlasem z českého dabingu: pět hlášek na každého, vybraných náhodně.</td>
   </tr>
   <tr>
     <td><img src="mods/mafia/img/portraits/frank.png" width="48" alt=""></td>

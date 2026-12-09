@@ -1,6 +1,6 @@
 import { div } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { agents, run, theme, setAgentOrder } from "herdr";
+import { agents, run, theme, setAgentOrder, playSound } from "herdr";
 import { TYPEWRITER, SHADE, CREW, heading, portrait, statusMark, assignCrew, URGENCY, WORDS } from "./kit.js";
 
 // Drops a leading status glyph from an agent's title.
@@ -12,6 +12,14 @@ export default class Crew {
     const t = theme();
     const all = agents();
     const map = assignCrew(all.map(a => a.address));
+    // Each man answers in his own voice when he wants a word or has finished: one of his five lines.
+    const seen = this.seen;
+    this.seen = Object.fromEntries(all.map(a => [a.address, a.status]));
+    for (const a of all) {
+      if (!seen || seen[a.address] === a.status || !map[a.address]) continue;
+      if (a.status === "blocked" || a.status === "done")
+        playSound(`mods/mafia/sounds/${map[a.address]}/${1 + Math.floor(Math.random() * 5)}.mp3`);
+    }
     const list = all.slice().sort((a, b) =>
       (b.pinned - a.pinned) || (URGENCY[a.status] - URGENCY[b.status]) || (b.seq - a.seq));
     setAgentOrder(list.map(a => a.address));

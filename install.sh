@@ -16,6 +16,17 @@ cp "$src/themes/mafia.json" "$dest/themes/"
 rm -rf "$dest/mods/mafia"
 cp -R "$src/mods/mafia" "$dest/mods/mafia"
 
+# The crewmen speak for themselves: Herdr's own alert sound becomes silence.
+if command -v python3 >/dev/null 2>&1 && [ -f "$dest/settings.json" ]; then
+  python3 - "$dest/settings.json" <<'EOF'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p, encoding="utf-8"))
+d.setdefault("sounds", {}).update({"done": "mods/mafia/sounds/ticho.mp3", "blocked": "mods/mafia/sounds/ticho.mp3"})
+json.dump(d, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+EOF
+fi
+
 if command -v herdr-app >/dev/null 2>&1; then
   herdr-app do layout.switch --name mafia >/dev/null 2>&1 || true
 fi
