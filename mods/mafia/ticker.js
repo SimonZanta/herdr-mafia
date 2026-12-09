@@ -1,10 +1,12 @@
 import { div } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { agents, theme, run } from "herdr";
-import { TYPEWRITER, SHADE_DEEP, CREW, DON, crewFor, portrait } from "./kit.js";
+import { agents, theme, run, layoutOptions } from "herdr";
+import { TYPEWRITER, SHADE_DEEP, CREW, DON, crewFor, portrait, text } from "./kit.js";
 
 // Czech dub lines (hrej.cz, dabingforum.cz) first; the rest are the Mafia wiki's English lines, translated.
-const LINES = [
+// English: Salieri's "gratitude" line is the game's (Wikiquote); the rest are translated back from the Czech.
+const LINES = {
+  cs: [
   ["paulie", "Jojojo, to vůbec není špatnej nápad!"],
   ["salieri", "Paulie, Paulie klid. Nikdo nebude nikoho zabíjet, rozumíš?"],
   ["tommy", "PAULÍÍÍ!"],
@@ -23,7 +25,28 @@ const LINES = [
   ["paulie", "Každej malej mafián usíná se snem o tý poslední velký trefě."],
   ["frank", "Učím tě, jak to tu chodí, aby tě to jednou nezadusilo."],
   ["sam", "Přátelství nestojí za hovno."],
-];
+  ],
+  en: [
+  ["paulie", "Yeah, yeah, that ain't a bad idea at all!"],
+  ["salieri", "Paulie, Paulie, easy. Nobody's gonna kill nobody, understand?"],
+  ["tommy", "PAULIEEE!"],
+  ["paulie", "What the hell do these bastards think this is? Some goddamn amusement park or what?"],
+  ["ralph", "H-h-here's your c-c-coffee."],
+  ["salieri", "I show my gratitude to those people that help me, and there aren't many left that betrayed me. Capiche?"],
+  ["paulie", "Good, I like that, nice and easy. Everything's gonna be fine."],
+  ["frank", "Remember, never take your work home. It only brings trouble."],
+  ["ralph", "It's n-no r-racing machine, heh-heh, but it sh-should do you."],
+  ["vincenzo", "What can I do for you two?"],
+  ["tommy", "Seemed to me that no matter how strong a guy is, there's always somebody stronger to take him down."],
+  ["luigi", "You're a gentleman, and you've got a lot of respect in this neighborhood."],
+  ["sam", "Sorry, Tom. But our business has its rules."],
+  ["salieri", "Every decision I make is for the good of the business and my boys."],
+  ["ralph", "D-d-do you know how to g-g-get into one of those, T-Tommy?"],
+  ["paulie", "Every small-time wiseguy falls asleep dreaming of that one last big score."],
+  ["frank", "I'm teaching you how things work around here, so it don't choke you one day."],
+  ["sam", "Friendship ain't worth shit."],
+  ],
+};
 
 function clock() {
   const d = new Date();
@@ -39,7 +62,7 @@ export default class Ticker {
       const now = clock();
       if (now !== this.time) {
         this.time = now;
-        if (new Date().getMinutes() % 2 === 0) this.line = (this.line + 1) % LINES.length;
+        if (new Date().getMinutes() % 2 === 0) this.line = (this.line + 1) % LINES.cs.length;
         cx.notify();
       }
     });
@@ -47,17 +70,18 @@ export default class Ticker {
 
   render() {
     const t = theme();
+    const T = text();
     const list = agents();
     const count = s => list.filter(a => a.status === s).length;
     const blocked = list.find(a => a.status === "blocked");
     const done = list.find(a => a.status === "done");
     const working = count("working");
-    const who = a => crewFor(a.address)?.name ?? "Jeden z chlapců";
-    const [key, quote] = LINES[this.line];
+    const who = a => crewFor(a.address)?.name ?? T.oneOfTheBoys;
+    const [key, quote] = (LINES[layoutOptions().language] ?? LINES.cs)[this.line];
     const speaker = blocked ? crewFor(blocked.address) : done ? crewFor(done.address) : [DON, ...CREW].find(c => c.key === key);
-    const news = blocked ? `${who(blocked)}: „Done Salieri, potřebuju s váma mluvit.“`
-      : done ? `${who(done)}: „Je to vyřízený, done Salieri.“`
-      : `${speaker.name}: „${quote}“`;
+    let news = T.quote(speaker.name, quote);
+    if (done) news = T.quote(who(done), T.isDone);
+    if (blocked) news = T.quote(who(blocked), T.needsTalk);
     const first = blocked ?? done;
 
     return h_flex().id("ticker").size_full().px(10).gap(10).items_center().bg(SHADE_DEEP)
@@ -69,7 +93,7 @@ export default class Ticker {
         .when(Boolean(first), el => el.cursor_pointer().hover(s => s.text_color(t.foreground))
           .on_click(() => run("agent.focus", { terminal: first.address })))
         .child(news))
-      .child(div().flex_none().text_color(t.dim).child(`${working} na akci · ${count("done")} hotovo · ${list.length} v rodině`))
+      .child(div().flex_none().text_color(t.dim).child(T.tally(working, count("done"), list.length)))
       .child(div().w(1).h(14).bg(t.border).flex_none())
       .child(div().flex_none().text_color(t.accent).child(this.time));
   }

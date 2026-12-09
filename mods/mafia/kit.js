@@ -1,6 +1,6 @@
 import { div, svg, image } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { home, shared, setShared } from "herdr";
+import { home, shared, setShared, layoutOptions } from "herdr";
 
 export const DISPLAY = "Linux Libertine Display O";
 export const TYPEWRITER = "Nimbus Mono PS";
@@ -9,25 +9,114 @@ export const TYPEWRITER = "Nimbus Mono PS";
 export const SHADE = "#0a0705b0";
 export const SHADE_DEEP = "#060403d8";
 
-export const WORDS = { working: "Na akci", blocked: "Chce mluvit", done: "Vyřízeno", idle: "Má volno" };
 
 export const URGENCY = { blocked: 0, done: 1, working: 2, idle: 3 };
 
-// Czech plural: 1 kapitola, 2–4 kapitoly, 5+ kapitol.
-export function plural(n, one, few, many) {
-  return n === 1 ? one : n >= 2 && n <= 4 ? few : many;
+// Every word the layout shows, in the language picked in Settings > Look.
+const TEXT = {
+  cs: {
+    words: { working: "Na akci", blocked: "Chce mluvit", done: "Vyřízeno", idle: "Má volno" },
+    roles: { tommy: "bývalý taxikář", paulie: "Tommyho parťák", sam: "donova pravá ruka", ralph: "mechanik", vincenzo: "zbrojíř", frank: "consigliere", luigi: "barman" },
+    months: ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"],
+    date: (day, month) => `${day}. ${month} 1930`,
+    bar: "Salieriho bar",
+    oneOfTheBoys: "Jeden z chlapců",
+    associate: "Společník",
+    nobodyWaits: "Nikdo na vás nečeká, done Salieri.",
+    oneWaits: who => `${who} s vámi chce mluvit, done.`,
+    manyWait: (first, last) => `${first} a ${last} s vámi chtějí mluvit.`,
+    sidebar: "Boční panel",
+    palette: "Zeptej se Franka (hledat nebo spustit)",
+    newSpace: "Nové území (prostor)",
+    settings: "Vincenzova zbrojnice (nastavení)",
+    minimize: "Minimalizovat",
+    maximize: "Maximalizovat",
+    restore: "Obnovit",
+    closeWindow: "Zavřít okno",
+    family: "RODINA",
+    emptyBar: "Bar je prázdný. Ralph čeká v garáži na práci.",
+    chapter: "kapitola",
+    // Czech plural: 1 kapitola, 2–4 kapitoly, 5+ kapitol.
+    chapters: n => `${n} ${n === 1 ? "kapitola" : n >= 2 && n <= 4 ? "kapitoly" : "kapitol"}`,
+    garage: "GARÁŽ",
+    file: "SPIS",
+    splitRight: "Rozdělit doprava",
+    splitDown: "Rozdělit dolů",
+    zoom: "Zvětšit",
+    unzoom: "Zmenšit",
+    closePane: "Zavřít panel",
+    closeChapter: "Zavřít kapitolu",
+    newChapter: "Ralphova garáž: nová kapitola (karta)",
+    files: "Soubory",
+    changes: "Změny",
+    map: "Mapa",
+    territories: "ÚZEMÍ",
+    quote: (who, line) => `${who}: „${line}“`,
+    needsTalk: "Done Salieri, potřebuju s váma mluvit.",
+    isDone: "Je to vyřízený, done Salieri.",
+    tally: (working, done, all) => `${working} na akci · ${done} hotovo · ${all} v rodině`,
+    inTown: n => `${n} ve městě`,
+    emptyTown: "Ve městě nikdo není.",
+  },
+  en: {
+    words: { working: "On a job", blocked: "Wants a word", done: "Taken care of", idle: "Off duty" },
+    roles: { tommy: "ex-cabbie", paulie: "Tommy's partner", sam: "the Don's right hand", ralph: "mechanic", vincenzo: "gunsmith", frank: "consigliere", luigi: "bartender" },
+    months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    date: (day, month) => `${month} ${day}, 1930`,
+    bar: "Salieri's Bar",
+    oneOfTheBoys: "One of the boys",
+    associate: "Associate",
+    nobodyWaits: "Nobody's waiting on you, Don Salieri.",
+    oneWaits: who => `${who} wants a word with you, Don.`,
+    manyWait: (first, last) => `${first} and ${last} want a word with you.`,
+    sidebar: "Sidebar",
+    palette: "Ask Frank (search or run)",
+    newSpace: "New territory (space)",
+    settings: "Vincenzo's armory (settings)",
+    minimize: "Minimize",
+    maximize: "Maximize",
+    restore: "Restore",
+    closeWindow: "Close window",
+    family: "THE FAMILY",
+    emptyBar: "The bar is empty. Ralph is waiting in the garage for work.",
+    chapter: "chapter",
+    chapters: n => `${n} ${n === 1 ? "chapter" : "chapters"}`,
+    garage: "GARAGE",
+    file: "DOSSIER",
+    splitRight: "Split right",
+    splitDown: "Split down",
+    zoom: "Zoom in",
+    unzoom: "Zoom out",
+    closePane: "Close pane",
+    closeChapter: "Close chapter",
+    newChapter: "Ralph's garage: new chapter (tab)",
+    files: "Files",
+    changes: "Changes",
+    map: "Map",
+    territories: "TERRITORIES",
+    quote: (who, line) => `${who}: “${line}”`,
+    needsTalk: "Don Salieri, I need to talk to you.",
+    isDone: "It's taken care of, Don Salieri.",
+    tally: (working, done, all) => `${working} on a job · ${done} done · ${all} in the family`,
+    inTown: n => `${n} in town`,
+    emptyTown: "Nobody's in town.",
+  },
+};
+
+export function text() {
+  return TEXT[layoutOptions().language] ?? TEXT.cs;
 }
 
 // The family. Portraits are read from mods/mafia/img/portraits/<key>.png.
-export const DON = { key: "salieri", name: "Don Salieri", role: "šéf" };
+export const DON = { key: "salieri", name: "Don Salieri" };
 export const CREW = [
-  { key: "tommy", name: "Tommy", role: "bývalý taxikář" },
-  { key: "paulie", name: "Paulie", role: "Tommyho parťák" },
-  { key: "sam", name: "Sam", role: "donova pravá ruka" },
-  { key: "ralph", name: "Ralph", role: "mechanik" },
-  { key: "vincenzo", name: "Vincenzo", role: "zbrojíř" },
-  { key: "frank", name: "Frank", role: "consigliere" },
-  { key: "luigi", name: "Luigi", role: "barman" },
+  { key: "tommy", name: "Tommy" },
+  { key: "paulie", name: "Paulie" },
+  { key: "sam", name: "Sam" },
+  { key: "ralph", name: "Ralph" },
+  { key: "vincenzo", name: "Vincenzo" },
+  { key: "frank", name: "Frank" },
+  { key: "luigi", name: "Luigi" },
 ];
 
 // Each agent keeps the same man for as long as it runs: a new agent gets the first free one.
@@ -94,7 +183,7 @@ export function statusMark(t, status, words = true) {
   if (status === "blocked") return words
     ? div().flex_none().px(5).h(17).flex().items_center().border_1().border_color(t.blocked)
         .font_family(TYPEWRITER).text_size(11).font_bold().text_color(t.blocked)
-        .loop("opacity", { from: 0.45, to: 1, period: 1200 }).child("CHCE MLUVIT")
+        .loop("opacity", { from: 0.45, to: 1, period: 1200 }).child(text().words.blocked.toUpperCase())
     : div().size(7).flex_none().rounded(4).bg(t.blocked).loop("opacity", { from: 0.35, to: 1, period: 1200 });
   if (status === "done") return div().size(7).flex_none().rounded(4).bg(t.done);
   return null;

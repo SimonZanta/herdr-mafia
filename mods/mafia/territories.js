@@ -1,18 +1,18 @@
 import { div } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { spaces, run, theme, openOverlay } from "herdr";
-import { TYPEWRITER, SHADE, heading, iconButton, statusMark, plural } from "./kit.js";
+import { TYPEWRITER, SHADE, heading, iconButton, statusMark, text } from "./kit.js";
 
 // Spaces as the city's territories: the shown one is marked with a brass bar.
 export default class Territories {
   render() {
     const t = theme();
+    const T = text();
     const list = spaces();
-    const add = iconButton(t, "terr-new", "mods/workspace-chrome/plus.svg", "Nové území (prostor)", () => run("space.new"), 22);
+    const add = iconButton(t, "terr-new", "mods/workspace-chrome/plus.svg", T.newSpace, () => run("space.new"), 22);
 
     const row = (s) => {
-      const jobs = s.tabs.length;
-      const detail = [s.machine, s.branch, `${jobs} ${plural(jobs, "kapitola", "kapitoly", "kapitol")}`].filter(Boolean).join(" · ");
+      const detail = [s.machine, s.branch, T.chapters(s.tabs.length)].filter(Boolean).join(" · ");
       return h_flex().id(`terr-${s.id}`).flex_none().h(44).pr(10).gap(9).items_center().cursor_pointer()
         .when(s.active, el => el.bg(t.selected + "cc"))
         .hover(st => st.bg(s.active ? t.selected + "cc" : t.hover + "aa"))
@@ -29,7 +29,7 @@ export default class Territories {
     };
 
     return v_flex().id("territories").size_full().bg(SHADE)
-      .child(heading(t, "ÚZEMÍ", add))
+      .child(heading(t, T.territories, add))
       .child(v_flex().id("terr-list").flex_1().min_h(0).overflow_y_scrollbar().children(list.map(row)));
   }
 }

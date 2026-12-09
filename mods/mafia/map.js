@@ -1,7 +1,7 @@
 import { div, image } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { agents, theme, run, layout } from "herdr";
-import { TYPEWRITER, SHADE_DEEP, WORDS, crewFor, portrait, heading } from "./kit.js";
+import { TYPEWRITER, SHADE_DEEP, crewFor, portrait, heading, text } from "./kit.js";
 import { GRID, ROADS } from "./roads.js";
 
 const ROAD = new Set(ROADS.map(([x, y]) => x * 1000 + y));
@@ -57,6 +57,7 @@ export default class LostHeaven {
 
   render() {
     const t = theme();
+    const T = text();
     const strip = findNode(layout(), "map");
     const h = (strip?.size?.px ?? 300) - 35;
     const w = Math.round(h * GRID.w / GRID.h);
@@ -74,7 +75,7 @@ export default class LostHeaven {
         .left(at.x * cell + cell / 2 - 13).top(at.y * cell + cell / 2 - 13)
         .transition("left", glide).transition("top", glide)
         .when(a.status === "blocked", el => el.loop("opacity", { from: 0.55, to: 1, period: 1200 }))
-        .tooltip(`${man?.name ?? "Jeden z chlapců"}: ${WORDS[a.status]}`)
+        .tooltip(`${man?.name ?? T.oneOfTheBoys}: ${T.words[a.status]}`)
         .on_click(() => run("agent.focus", { terminal: a.address }))
         .child(portrait(t, man, 24, true))
         .when(Boolean(mark[a.status]), el => el.child(div().absolute().top(-7).right(-7).size(15).rounded(8)
@@ -89,15 +90,15 @@ export default class LostHeaven {
         .on_click(() => run("agent.focus", { terminal: a.address }))
         .child(portrait(t, man, 30, a.status === "blocked"))
         .child(v_flex().flex_1().min_w(0)
-          .child(div().text_size(13).font_bold().text_color(t.foreground).child(man?.name ?? "Jeden z chlapců"))
-          .child(div().truncate().text_size(11.5).text_color(t.dim).child(`${a.space_name} · kapitola ${a.tab_index}`)))
+          .child(div().text_size(13).font_bold().text_color(t.foreground).child(man?.name ?? T.oneOfTheBoys))
+          .child(div().truncate().text_size(11.5).text_color(t.dim).child(`${a.space_name} · ${T.chapter} ${a.tab_index}`)))
         .child(div().flex_none().font_family(TYPEWRITER).text_size(11).font_bold()
-          .text_color(ink[a.status]).child(WORDS[a.status].toUpperCase()));
+          .text_color(ink[a.status]).child(T.words[a.status].toUpperCase()));
     };
 
     return v_flex().id("lost-heaven").size_full().min_h(0).bg(SHADE_DEEP)
       .child(heading(t, "LOST HEAVEN", div().font_family(TYPEWRITER).text_size(11).text_color(t.dim)
-        .child(`${waiting.length} ve městě`)))
+        .child(T.inTown(waiting.length))))
       .child(h_flex().flex_1().min_h(0).items_start()
         .child(div().relative().flex_none().w(w).h(h).overflow_hidden().border_r_1().border_color(t.border)
           .child(image("mods/mafia/img/mapa.jpg").absolute().size_full())
@@ -105,6 +106,6 @@ export default class LostHeaven {
         .child(v_flex().id("waiting").flex_1().min_w(0).h_full().overflow_y_scroll()
           .children(waiting.map(row))
           .when(waiting.length === 0, el => el.child(div().p(14).text_size(12.5).text_color(t.dim)
-            .child("Ve městě nikdo není.")))));
+            .child(T.emptyTown)))));
   }
 }

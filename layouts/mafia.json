@@ -3,6 +3,23 @@
   "type": "column",
   "title": "Rodina",
   "preview": "layouts/mafia.svg",
+  "options": {
+    "language": {
+      "kind": "choice",
+      "label": "Jazyk / Language",
+      "default": "cs",
+      "choices": [
+        { "value": "cs", "label": "Čeština" },
+        { "value": "en", "label": "English" }
+      ]
+    },
+    "voices": {
+      "kind": "switch",
+      "label": "Hlasy / Voices",
+      "description": "Hlášky z českého dabingu / Lines from the Czech dub",
+      "default": true
+    }
+  },
   "theme": "mafia",
   "font": "IBM Plex Mono",
   "font_size": 14,

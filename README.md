@@ -3,52 +3,56 @@
 </p>
 
 <p align="center">
-  <b>Mafia vzhled pro Herdr.</b><br>
-  Terminály a agenti řízení ze Salieriho baru, Lost Heaven 1930. Česky.
+  <b>A Mafia look for Herdr.</b><br>
+  Terminals and agents run from Salieri's Bar, Lost Heaven 1930. In English or Czech.
 </p>
 
 <p align="center">
-  <a href="https://github.com/SimonZanta/herdr-mafia/actions/workflows/test.yml"><img src="https://github.com/SimonZanta/herdr-mafia/actions/workflows/test.yml/badge.svg" alt="Testy"></a>
+  <a href="README.cs.md">Česky</a> · English
 </p>
 
 <p align="center">
-  <img src="docs/images/screenshot.png" alt="Mafia vzhled v Herdru" width="100%">
+  <a href="https://github.com/SimonZanta/herdr-mafia/actions/workflows/test.yml"><img src="https://github.com/SimonZanta/herdr-mafia/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
 </p>
 
-## Co v tom je
+<p align="center">
+  <img src="docs/images/screenshot.png" alt="The Mafia look in Herdr" width="100%">
+</p>
+
+## What's in it
 
 <table>
   <tr>
     <td width="64"><img src="mods/mafia/img/portraits/salieri.png" width="48" alt=""></td>
-    <td><b>Ty jsi don</b><br>Nahoře je Don Salieri a datum v roce 1930. Když tě některý agent potřebuje, dozvíš se, kdo s tebou chce mluvit.</td>
+    <td><b>You're the Don</b><br>Don Salieri sits at the top, with today's date in 1930. When an agent needs you, you see who wants a word.</td>
   </tr>
   <tr>
     <td><img src="mods/mafia/img/portraits/tommy.png" width="48" alt=""></td>
-    <td><b>Rodina</b><br>Z každého agenta je jeden z chlapců: Tommy, Paulie, Sam, Ralph, Vincenzo, Frank nebo Luigi, i s portrétem. Jméno mu zůstane, dokud agent běží.</td>
+    <td><b>The family</b><br>Every agent becomes one of the boys: Tommy, Paulie, Sam, Ralph, Vincenzo, Frank or Luigi, portrait included. He keeps the name for as long as the agent runs.</td>
   </tr>
   <tr>
     <td><img src="mods/mafia/img/portraits/paulie.png" width="48" alt=""></td>
-    <td><b>Mapa Lost Heaven</b><br>Dole je mapa města a chlapci po ní jezdí. Kdo pracuje, jezdí po silnicích. Kdo nemá co dělat, stojí s oranžovým <b>?</b>, a kdo tě potřebuje, bliká červeným <b>!</b>.</td>
+    <td><b>The map of Lost Heaven</b><br>At the bottom is the city map, and the boys drive around it. Whoever's working drives the roads. Whoever has nothing to do stands still with an orange <b>?</b>, and whoever needs you flashes a red <b>!</b>.</td>
   </tr>
   <tr>
     <td><img src="mods/mafia/img/portraits/ralph.png" width="48" alt=""></td>
-    <td><b>Hlášky ze hry</b><br>Dolní lišta cituje postavy, každé dvě minuty novou. „T-t-tady máš t-t-tvoje k-k-kafe.“ A když tě agent potřebuje nebo má hotovo, ozve se jeho chlapík vlastním hlasem z českého dabingu: pět hlášek na každého, vybraných náhodně.</td>
+    <td><b>Lines from the game</b><br>The bottom bar quotes the characters, a new line every two minutes. "H-h-here's your c-c-coffee." And when an agent needs you or is done, his man speaks up in his own voice from the Czech dub: five lines each, picked at random.</td>
   </tr>
   <tr>
     <td><img src="mods/mafia/img/portraits/frank.png" width="48" alt=""></td>
-    <td><b>Území a kapitoly</b><br>Prostory jsou území, každá karta nese portrét a jméno toho, kdo v ní dělá, a hlavička panelu říká, kdo je na akci.</td>
+    <td><b>Territories and chapters</b><br>Spaces are territories, every tab carries the portrait and name of whoever works in it, and the pane header says who's on the job.</td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="docs/images/mapa.gif" alt="Chlapci jezdí po mapě Lost Heaven" width="100%">
+  <img src="docs/images/mapa.gif" alt="The boys driving around the map of Lost Heaven" width="100%">
 </p>
 
-## Instalace
+## Installation
 
-Potřebuješ [Herdr](https://herdr.dev) a mít ho aspoň jednou spuštěný. Stáhni si tohle repo a pak:
+You need [Herdr](https://herdr.dev), started at least once. Download this repo, then:
 
-**Linux nebo macOS**
+**Linux or macOS**
 
 ```sh
 ./install.sh
@@ -60,12 +64,16 @@ Potřebuješ [Herdr](https://herdr.dev) a mít ho aspoň jednou spuštěný. St�
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Skript zkopíruje vzhled do složky Herdru (`~/.config/herdr-app`, nebo `HERDR_APP_HOME`, pokud ho máš nastavený) a přepne na něj. Ručně ho vybereš jako **Rodina** v Herdru v Settings > Look, nebo přes Ctrl+Shift+L. Pro aktualizaci spusť skript znovu.
+The script copies the look into Herdr's folder (`~/.config/herdr-app`, or `HERDR_APP_HOME` if you have it set) and switches to it. To pick it by hand, choose **Rodina** in Herdr under Settings > Look, or press Ctrl+Shift+L. To update, run the script again.
 
-## Písma
+## Language and voices
 
-Vzhled si nese vlastní písma, takže vypadá všude stejně: Linux Libertine, C059, Nimbus Mono PS a IBM Plex Mono. Jejich licence jsou v [mods/mafia/fonts](mods/mafia/fonts).
+The look has two options in Settings > Look: **Jazyk / Language** (Czech or English) and **Hlasy / Voices**, which turns the voice lines off completely. The voices are Czech in both languages.
 
-## Grafika a hlasy
+## Fonts
 
-Logo, portréty, pozadí, mapa a hlášky z českého dabingu jsou ze hry *Mafia: The City of Lost Heaven* (2002) a patří 2K. Mafia je ochranná známka 2K. Je to nevýdělečný fanouškovský vzhled pro vlastní potřebu, ne oficiální, a s 2K nemá nic společného. Licence MIT se na ně nevztahuje. Pokud jsi držitel práv a vadí ti to, napiš mi a odstraním je.
+The look ships its own fonts so it looks the same everywhere: Linux Libertine, C059, Nimbus Mono PS and IBM Plex Mono. Their licences are in [mods/mafia/fonts](mods/mafia/fonts).
+
+## Art and voices
+
+The logo, portraits, backdrop, map and voice lines from the Czech dub come from *Mafia: The City of Lost Heaven* (2002) and belong to 2K. Mafia is a trademark of 2K. This is a non-commercial fan look for personal use, not official, and has nothing to do with 2K. The MIT licence does not cover them. If you hold the rights and object, write to me and I'll remove them.
